@@ -4,8 +4,8 @@
 [![PHP](https://img.shields.io/badge/php-%E2%89%A5%208.5-777bb4)](https://www.php.net/releases/8.5/en.php)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-**A streaming MIME parser for PHP.** It reads an email message -- a string or a
-stream -- into a tree of parts, and decodes each part only as its content is read,
+**A streaming MIME parser for PHP.** It reads an email message, a string or a
+stream, into a tree of parts, and decodes each part only as its content is read,
 so a message read from a file is never held whole in memory.
 
 - **Standards:** RFC 5322 (message format), RFC 2045-2049 (MIME), RFC 2047
@@ -37,10 +37,10 @@ PHP 8.5 or later.
 There is no tagged release yet, so require the development branch:
 
 ```bash
-composer require coolms/mime:dev-main
+composer require coolms/mime:@alpha
 ```
 
-Once a release is tagged, `composer require coolms/mime` installs it.
+Until a stable release, the stability flag is needed.
 
 ## Usage
 
@@ -48,7 +48,7 @@ Once a release is tagged, `composer require coolms/mime` installs it.
 use CoolMS\Mime\MessageParser;
 
 $raw = "From: Ada Lovelace <ada@example.org>\r\n"
-    . "Subject: =?UTF-8?Q?Caf=C3=A9_menu?=\r\n"
+    . "Subject: =?UTF-8?Q?Lunch_=26_coffee?=\r\n"
     . "MIME-Version: 1.0\r\n"
     . "Content-Type: multipart/mixed; boundary=\"b1\"\r\n"
     . "\r\n"
@@ -76,7 +76,7 @@ foreach ($message->attachments() as $attachment) {
 Output:
 
 ```text
-Café menu
+Lunch & coffee
 See the attached menu.
 menu.txt: Coffee, tea.
 ```
